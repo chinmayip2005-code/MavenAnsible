@@ -1,0 +1,17 @@
+---
+- name: Deploy to Tomcat
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Copy WAR file to Tomcat
+      copy:
+        src: "/var/snap/jenkins/5022/workspace/2023MavenWebAppPipelineWithAnsible/target/MyWebApp02.war"
+        dest: "/opt/tomcat/webapps/MyWebApp02.war"
+        remote_src: no
+
+    - name: Stop Tomcat
+      shell: /opt/tomcat/bin/shutdown.sh
+
+    - name: Start Tomcat
+      shell: /opt/tomcat/bin/startup.sh
